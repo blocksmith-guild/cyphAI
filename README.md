@@ -200,6 +200,7 @@ A private mode does not stop the provider from processing your messages. It only
 .
 ├── README.md
 ├── DESCRIPTION.md               short description (GitHub "About" and summary)
+├── LICENSE                      ISC license
 ├── cyphai.py                   user-side tool: loop, encrypt, decrypt, watch
 ├── docs/
 │   ├── FORMAT_V2.md             plan for block format version 2 (not implemented)
@@ -234,4 +235,4 @@ python3 cyphai.py decrypt <block-file>
 
 ## License
 
-No license file yet. Add one before you publish the repository.
+This project is licensed under the ISC License. See [LICENSE](LICENSE).
