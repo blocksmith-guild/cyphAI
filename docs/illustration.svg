@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Inter, Helvetica, Arial, sans-serif">
+  <title>E2EE skill: X25519 ECDH, HKDF-SHA256, AES-256-GCM</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1b2d"/><stop offset="1" stop-color="#16263d"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8fb3d9"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <text x="480" y="48" fill="#e8eef6" font-size="26" font-weight="700" text-anchor="middle">End-to-end encryption: you ⇄ agent</text>
+  <text x="480" y="74" fill="#8fb3d9" font-size="14" text-anchor="middle">X25519 ECDH → HKDF-SHA256 → AES-256-GCM · same e2ee.py on both sides</text>
+
+  <!-- User -->
+  <g transform="translate(110,140)">
+    <rect x="-80" y="0" width="160" height="200" rx="16" fill="#1d3352" stroke="#3d6ea5"/>
+    <circle cx="0" cy="50" r="24" fill="#f2c14e"/>
+    <path d="M-38,110 a38,34 0 0 1 76,0 z" fill="#f2c14e"/>
+    <text x="0" y="140" fill="#e8eef6" font-size="16" font-weight="600" text-anchor="middle">You</text>
+    <g transform="translate(-50,155)">
+      <rect width="46" height="28" rx="6" fill="#c0392b"/><text x="23" y="19" fill="#fff" font-size="11" text-anchor="middle">priv</text>
+      <rect x="54" width="46" height="28" rx="6" fill="#27ae60"/><text x="77" y="19" fill="#fff" font-size="11" text-anchor="middle">pub</text>
+    </g>
+  </g>
+
+  <!-- Agent -->
+  <g transform="translate(850,140)">
+    <rect x="-80" y="0" width="160" height="200" rx="16" fill="#1d3352" stroke="#3d6ea5"/>
+    <rect x="-28" y="24" width="56" height="50" rx="10" fill="#d97757"/>
+    <circle cx="-11" cy="46" r="5" fill="#0f1b2d"/><circle cx="11" cy="46" r="5" fill="#0f1b2d"/>
+    <rect x="-40" y="82" width="80" height="30" rx="8" fill="#d97757"/>
+    <text x="0" y="140" fill="#e8eef6" font-size="16" font-weight="600" text-anchor="middle">Agent</text>
+    <g transform="translate(-50,155)">
+      <rect width="46" height="28" rx="6" fill="#c0392b"/><text x="23" y="19" fill="#fff" font-size="11" text-anchor="middle">priv</text>
+      <rect x="54" width="46" height="28" rx="6" fill="#27ae60"/><text x="77" y="19" fill="#fff" font-size="11" text-anchor="middle">pub</text>
+    </g>
+  </g>
+
+  <!-- Public key exchange -->
+  <path d="M195,175 C330,120 630,120 765,175" fill="none" stroke="#27ae60" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+  <path d="M765,205 C630,160 330,160 195,205" fill="none" stroke="#27ae60" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+  <text x="480" y="130" fill="#7fd6a0" font-size="13" text-anchor="middle">public keys exchanged · UUID fingerprints compared</text>
+
+  <!-- Pipeline -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="270" y="215" width="120" height="58" rx="10" fill="#24456e" stroke="#5b8fc9"/>
+    <text x="330" y="240" fill="#e8eef6" font-weight="600">X25519</text><text x="330" y="259" fill="#8fb3d9">shared secret</text>
+    <rect x="420" y="215" width="120" height="58" rx="10" fill="#24456e" stroke="#5b8fc9"/>
+    <text x="480" y="240" fill="#e8eef6" font-weight="600">HKDF-SHA256</text><text x="480" y="259" fill="#8fb3d9">salt = nonce</text>
+    <rect x="570" y="215" width="120" height="58" rx="10" fill="#24456e" stroke="#5b8fc9"/>
+    <text x="630" y="240" fill="#e8eef6" font-weight="600">AES-256-GCM</text><text x="630" y="259" fill="#8fb3d9">AEAD seal</text>
+  </g>
+  <line x1="390" y1="244" x2="418" y2="244" stroke="#8fb3d9" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="540" y1="244" x2="568" y2="244" stroke="#8fb3d9" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="480" y="298" fill="#e07a7a" font-size="12" text-anchor="middle">secret and derived keys never leave the process</text>
+
+  <!-- Armored block -->
+  <g transform="translate(250,330)">
+    <rect width="460" height="150" rx="12" fill="#0b1422" stroke="#3d6ea5"/>
+    <g font-family="JetBrains Mono, Menlo, monospace" font-size="13">
+      <text x="20" y="30" fill="#7fd6a0">-----BEGIN E2EE MESSAGE-----</text>
+      <text x="20" y="52" fill="#8fb3d9">Version: 1</text>
+      <text x="20" y="74" fill="#8fb3d9">Channel: 30f4683ea681 🍍 🍅 🌽 🍪 🍅 🍫 🍗 🍐</text>
+      <text x="20" y="100" fill="#5c6f88">v5LLyoLlCbNI0VZvvAZY92r6Y71ChfYLPK6Ob3q2…</text>
+      <text x="20" y="130" fill="#7fd6a0">-----END E2EE MESSAGE-----</text>
+    </g>
+  </g>
+  <path d="M110,345 C110,420 180,405 245,405" fill="none" stroke="#f2c14e" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M850,345 C850,420 780,405 715,405" fill="none" stroke="#d97757" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="480" y="512" fill="#8fb3d9" font-size="13" text-anchor="middle">Matching channel emoji on both sides = same keys, no swap in transit</text>
+  <!--
+    "A secret shared by two keys is a promise kept by mathematics."
+    ~ Keeper of the Channel, [Treasury of Intent, 2026]
+  -->
+</svg>
