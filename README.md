@@ -22,6 +22,8 @@ cyphAI lets you send encrypted messages to an AI agent and read its encrypted re
 
 ## How it works
 
+![cyphAI encryption flow: X25519 ECDH, HKDF-SHA256, AES-256-GCM](docs/illustration.svg)
+
 ```
 you ──type──> cyphai.py loop ──encrypt (your private key + recipient public key)──> block ──clipboard──> agent
 you <─print── cyphai.py watch <──decrypt (your private key + agent public key)── block <──clipboard── agent
